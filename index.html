@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Katey Bear 🌸</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(#08122c,#ff9ecf);
+  font-family:Arial;
+  color:white;
+  overflow:hidden;
+  text-align:center;
+}
+
+/* Moon */
+.moon{
+  position:absolute;
+  top:40px;
+  right:60px;
+  width:90px;
+  height:90px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 40px white;
+}
+
+/* Fireflies */
+.firefly{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:yellow;
+  border-radius:50%;
+  box-shadow:0 0 10px yellow;
+  animation:float 6s linear infinite;
+}
+@keyframes float{0%{transform:translateY(0)}100%{transform:translateY(-200px)}}
+
+/* Gift Box */
+.gift-box{
+  width:140px;
+  height:140px;
+  background:#ff4b99;
+  position:relative;
+  border-radius:12px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition: transform 0.4s;
+}
+.gift-box:hover{
+  transform:scale(1.1);
+}
+
+/* Lid */
+.gift-lid{
+  position:absolute;
+  top:-40px;
+  width:140px;
+  height:40px;
+  background:#ff7ab8;
+  border-radius:12px 12px 0 0;
+  transform-origin:bottom center;
+  transition: transform 0.6s;
+  z-index:2;
+}
+
+/* Ribbon */
+.ribbon-vertical{
+  position:absolute;
+  width:20px;
+  height:140px;
+  background:#ffcc00;
+  left:50%;
+  top:0;
+  transform:translateX(-50%);
+  z-index:3;
+}
+.ribbon-horizontal{
+  position:absolute;
+  width:140px;
+  height:20px;
+  background:#ffcc00;
+  top:50%;
+  left:0;
+  transform:translateY(-50%);
+  z-index:3;
+}
+
+/* Bouquet */
+.bouquet{
+  display:none;
+  margin-top:40px;
+  position:relative;
+}
+.flower{
+  font-size:40px;
+  animation:grow 1.5s ease forwards;
+  opacity:0;
+}
+@keyframes grow{to{opacity:1; transform:scale(1.2);}}
+
+/* Petal swirl */
+.petal{
+  position:absolute;
+  font-size:20px;
+  animation:swirl 6s linear infinite;
+}
+@keyframes swirl{0%{transform:translateY(0) rotate(0deg)}100%{transform:translateY(110vh) rotate(360deg)}}
+
+/* Modals */
+.modal{
+  display:none;
+  position:fixed;
+  z-index:10;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+}
+.modal-content{
+  background:white;
+  color:#333;
+  padding:25px;
+  border-radius:12px;
+  text-align:center;
+  max-width:340px;
+  animation:popup 0.4s ease;
+}
+.modal-content button{
+  margin-top:15px;
+  padding:10px 18px;
+  border:none;
+  border-radius:8px;
+  background:#ff7ab8;
+  color:white;
+  cursor:pointer;
+  font-size:16px;
+}
+@keyframes popup{from{transform:scale(0.7);opacity:0;} to{transform:scale(1);opacity:1);}
+.message-text{
+  font-size:16px;
+  color:#333;
+  white-space:pre-wrap;
+}
+</style>
+</head>
+<body>
+
+<div class="moon"></div>
+
+<h2>For Katey Bear 💙</h2>
+<p>Tap the gift box.</p>
+
+<!-- Gift Box -->
+<div class="gift-box" id="giftBox" onclick="openGift()">
+  <div class="gift-lid" id="giftLid"></div>
+  <div class="ribbon-vertical"></div>
+  <div class="ribbon-horizontal"></div>
+</div>
+
+<!-- First Modal -->
+<div class="modal" id="firstModal">
+  <div class="modal-content">
+    <h3>Hi Katey Bear 💙</h3>
+    <p>Almost ready! Tap the button to see your surprise.</p>
+    <button onclick="showSecondModal()">Next 🌸</button>
+  </div>
+</div>
+
+<!-- Second Modal -->
+<div class="modal" id="secondModal">
+  <div class="modal-content">
+    <h3>Your Surprise is Ready 💖</h3>
+    <p>Click below to see it!</p>
+    <button onclick="showSurprise()">See My Surprise 🌸</button>
+  </div>
+</div>
+
+<!-- Third Modal (Typing Message) -->
+<div class="modal" id="messageModal">
+  <div class="modal-content">
+    <h3>A Special Message 💌</h3>
+    <div class="message-text" id="messageText"></div>
+    <button onclick="closeMessageModal()">Close</button>
+  </div>
+</div>
+
+<!-- Bouquet -->
+<div class="bouquet" id="bouquet">
+  <div class="flower">🌹</div>
+  <div class="flower">🌸</div>
+  <div class="flower">🌷</div>
+  <div class="flower">🌹</div>
+  <div class="flower">🌸</div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_7d6c1e1c70.mp3">
+</audio>
+
+<script>
+let giftOpened=false;
+
+function openGift(){
+  const lid=document.getElementById("giftLid");
+  if(!giftOpened){
+    lid.style.transform="rotateX(-120deg)";
+    giftOpened=true;
+  } else {
+    document.getElementById("firstModal").style.display="flex";
+  }
+}
+
+function showSecondModal(){
+  document.getElementById("firstModal").style.display="none";
+  document.getElementById("secondModal").style.display="flex";
+}
+
+function showSurprise(){
+  document.getElementById("secondModal").style.display="none";
+  const bouquet=document.getElementById("bouquet");
+  const music=document.getElementById("music");
+  bouquet.style.display="block";
+  music.play();
+  growFlowers();
+  petals();
+  setTimeout(showMessageModal,1000);
+}
+
+/* Flower growth */
+function growFlowers(){
+  let flowers=document.querySelectorAll(".flower");
+  flowers.forEach((f,i)=>{ setTimeout(()=>{ f.style.opacity=1; }, i*500); })
+}
+
+/* Petal swirl */
+function petals(){
+  for(let i=0;i<40;i++){
+    let p=document.createElement("div");
+    p.className="petal";
+    p.innerHTML="🌸";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=4+Math.random()*4+"s";
+    document.body.appendChild(p);
+  }
+}
+
+/* Fireflies */
+for(let i=0;i<20;i++){
+  let f=document.createElement("div");
+  f.className="firefly";
+  f.style.left=Math.random()*100+"vw";
+  f.style.top=Math.random()*100+"vh";
+  document.body.appendChild(f);
+}
+
+/* Stars */
+for(let i=0;i<80;i++){
+  let s=document.createElement("div");
+  s.style.position="absolute";
+  s.style.width="2px";
+  s.style.height="2px";
+  s.style.background="white";
+  s.style.top=Math.random()*100+"vh";
+  s.style.left=Math.random()*100+"vw";
+  document.body.appendChild(s);
+}
+
+/* Message Modal */
+const text="Katey Bear 💙 Congratulations for finishing your exams. I know you worked really hard and I'm so proud of you. No matter the result, you did your best and that's amazing. Love always, your Judey Bear.";
+let i=0;
+function showMessageModal(){
+  document.getElementById("messageModal").style.display="flex";
+  typeMessage();
+}
+function typeMessage(){
+  const msg=document.getElementById("messageText");
+  if(i<text.length){
+    msg.innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typeMessage,40);
+  }
+}
+function closeMessageModal(){
+  document.getElementById("messageModal").style.display="none";
+}
+
+/* Close modals if click outside content */
+window.addEventListener('click', function(e){
+  const modals = [
+    document.getElementById('firstModal'),
+    document.getElementById('secondModal'),
+    document.getElementById('messageModal')
+  ];
+  modals.forEach(mod => { if(e.target==mod) mod.style.display='none'; });
+});
+</script>
+</body>
+</html>
